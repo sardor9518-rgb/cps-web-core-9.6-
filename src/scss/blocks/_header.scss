@@ -1,0 +1,49 @@
+@use '../variables' as v;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 88px;
+  padding: 0 16px;
+  border-bottom: 1px solid v.$line;
+  background: v.$white;
+
+  &__brand,
+  &__actions,
+  &__contacts {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__divider {
+    width: 2px;
+    height: 32px;
+    background: v.$border;
+  }
+
+  &__contacts,
+  &__divider--position--brand {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: 0 24px;
+    &__contacts {
+      display: flex;
+    }
+    &__divider--position--brand {
+      display: block;
+    }
+  }
+}
+
+@media (min-width: 1366px) {
+  .header {
+    display: none;
+  }
+}

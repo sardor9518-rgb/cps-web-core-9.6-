@@ -1,0 +1,76 @@
+@use '../variables' as v;
+
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+button,
+a {
+  color: inherit;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.75;
+  }
+}
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+img {
+  display: block;
+}
+
+.page {
+  min-width: 320px;
+  max-width: 1440px;
+  margin: 0 auto;
+  font-family: 'TT Lakes', Arial, sans-serif;
+  line-height: 24px;
+  color: v.$text;
+  background: v.$background;
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: rgba(v.$white, 0.94);
+  }
+}
+
+.icon-button,
+.service-action__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: v.$pink;
+}
+
+@media (min-width: 1366px) {
+  .page {
+    display: grid;
+    grid-template-columns: 306px minmax(0, 1fr);
+    &__overlay {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,167 @@
+@use '../variables' as v;
+
+.services {
+  min-width: 0;
+  padding-top: 24px;
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__title {
+    padding-left: 12px;
+    border-left: 4px solid v.$accent;
+    font-size: 28px;
+    line-height: 40px;
+    letter-spacing: -0.6px;
+  }
+  &__actions {
+    display: none;
+  }
+}
+
+.service-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.services-nav {
+  margin: 24px 0;
+  &__list {
+    display: flex;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  &__link {
+    display: block;
+    padding: 6px 16px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    color: v.$muted;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    &--state--active,
+    &:hover {
+      border-color: v.$mint;
+      background: v.$white;
+    }
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  &__content {
+    padding: 0 16px;
+  }
+  &__text {
+    max-height: 90px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+  }
+  &__paragraph + &__paragraph {
+    margin-top: 20px;
+  }
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-weight: 500;
+  }
+  &__expand {
+    transition: transform 0.2s;
+  }
+  &__toggle[aria-expanded='true'] &__expand {
+    transform: rotate(180deg);
+  }
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 532/307;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 768px) {
+  .services__title {
+    padding-left: 20px;
+  }
+  .services-nav {
+    margin: 32px 0;
+    &__list {
+      padding: 0 24px;
+    }
+  }
+  .about {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 0 24px;
+    margin-bottom: 32px;
+    &__content {
+      flex: 1;
+      padding: 0;
+    }
+    &__text {
+      max-height: 160px;
+      line-height: 20px;
+    }
+    &__image {
+      width: 50%;
+      border-radius: 6px;
+    }
+    &__toggle {
+      margin-top: 10px;
+    }
+  }
+}
+
+@media (min-width: 1366px) {
+  .services {
+    padding-top: 42px;
+    &__heading {
+      padding-right: 32px;
+    }
+    &__title {
+      padding-left: 28px;
+    }
+    &__actions {
+      display: flex;
+      gap: 32px;
+    }
+  }
+  .services-nav {
+    margin: 8px 0;
+    &__list {
+      padding: 0 32px;
+      flex-wrap: wrap;
+    }
+  }
+  .about {
+    padding: 0 32px;
+    gap: 32px;
+    margin-bottom: 52px;
+    &__content {
+      padding-top: 8px;
+    }
+    &__text {
+      max-height: 160px;
+    }
+  }
+}
+
+.about__text--state--expanded {
+  max-height: none;
+}

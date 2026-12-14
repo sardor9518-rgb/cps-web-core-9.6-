@@ -1,0 +1,131 @@
+@use '../variables' as v;
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-width: 100%;
+  padding: 18px 0 32px;
+  overflow-y: auto;
+  background: v.$white;
+  font-weight: 500;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform 0.2s;
+
+  &--state--open {
+    visibility: visible;
+    transform: none;
+    box-shadow: 16px 0 52px v.$shadow;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  &__search {
+    margin-left: auto;
+  }
+  &__nav {
+    margin-top: 24px;
+  }
+  &__footer {
+    margin-top: auto;
+    padding: 32px 16px 0;
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  &__link {
+    display: block;
+    padding: 0 16px;
+    position: relative;
+    &--state--active {
+      color: v.$muted;
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: -4px;
+        width: 4px;
+        height: 32px;
+        background: v.$accent;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-style: normal;
+  &__actions {
+    display: flex;
+    gap: 16px;
+  }
+  &__email {
+    margin-top: 16px;
+  }
+  &__phone {
+    margin-top: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+}
+
+.languages {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+  &__item--state--active {
+    color: v.$muted;
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    &__header,
+    &__footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    &__nav {
+      margin-top: 40px;
+    }
+  }
+  .menu__link {
+    padding: 0 24px;
+  }
+  .languages {
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1366px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    padding-top: 28px;
+    box-shadow: none;
+    visibility: visible;
+    transform: none;
+    &__close {
+      display: none;
+    }
+    &__footer {
+      margin-top: 200px;
+    }
+  }
+}
