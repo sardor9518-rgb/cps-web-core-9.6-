@@ -54,14 +54,25 @@ readMore.addEventListener('click', function () {
     : 'Читать далее'
 })
 
-if (window.innerWidth < 768) {
-  new Swiper('.swiper', {
-    modules: [Pagination],
-    slidesPerView: 'auto',
-    spaceBetween: 16,
-    pagination: { el: '.swiper-pagination', clickable: true }
+const wideScreen = window.matchMedia('(min-width: 768px)')
+
+function updateSliders() {
+  document.querySelectorAll('.swiper').forEach(function (slider) {
+    if (!wideScreen.matches && !slider.swiper) {
+      new Swiper(slider, {
+        modules: [Pagination],
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        pagination: { el: '.swiper-pagination', clickable: true }
+      })
+    } else if (wideScreen.matches && slider.swiper) {
+      slider.swiper.destroy()
+    }
   })
 }
+
+updateSliders()
+wideScreen.addEventListener('change', updateSliders)
 
 document.querySelectorAll('.catalog').forEach(function (catalog) {
   const toggle = catalog.querySelector('.catalog__more')
